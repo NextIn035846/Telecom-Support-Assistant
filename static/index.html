@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Telecom Billing Assistant</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">◆</span> Nova Telecom <span class="muted">· Billing Assistant</span></div>
+  <nav class="tabs">
+    <button class="tab active" data-view="customer">Customer app</button>
+    <button class="tab" data-view="ops">Operations console <span id="opsBadge" class="badge hidden">0</span></button>
+  </nav>
+  <div class="mode-pill" id="modePill">live</div>
+</header>
+
+<!-- ================= CUSTOMER VIEW ================= -->
+<main id="view-customer" class="view">
+  <section class="signin card" id="signin">
+    <h2>Sign in</h2>
+    <p class="muted">Choose a demo subscriber. In production the account comes from the app login.</p>
+    <div id="accountList" class="account-list"></div>
+  </section>
+
+  <section class="customer-grid hidden" id="customerGrid">
+    <!-- Bill panel -->
+    <aside class="card bill">
+      <div class="bill-head">
+        <div>
+          <div class="muted small">Signed in as</div>
+          <div class="who" id="who"></div>
+          <div class="muted small" id="plan"></div>
+        </div>
+        <button class="btn ghost small" id="signOut">Sign out</button>
+      </div>
+      <div class="totals">
+        <div><div class="muted small">This bill</div><div class="big" id="curTotal">–</div></div>
+        <div><div class="muted small">Last bill</div><div class="mid" id="prevTotal">–</div></div>
+        <div><div class="muted small">Due</div><div class="mid" id="due">–</div></div>
+      </div>
+      <div class="muted small section-title">Line items · current cycle</div>
+      <ul class="lines" id="lines"></ul>
+      <div class="muted small hint">Tip: click a line to ask about it.</div>
+    </aside>
+
+    <!-- Chat -->
+    <section class="card chat">
+      <div class="chat-head">
+        <div>
+          <div class="chat-title">Billing help</div>
+          <div class="muted small">You're chatting with an AI assistant · ask for a person any time</div>
+        </div>
+        <div class="route" id="routeTag"></div>
+      </div>
+      <div class="messages" id="messages"></div>
+      <div class="suggestions" id="suggestions"></div>
+      <form class="composer" id="composer">
+        <input id="input" autocomplete="off" placeholder="Type your message…" />
+        <button class="btn primary" id="send">Send</button>
+      </form>
+      <div class="chat-foot">
+        <button class="btn ghost small" id="askHuman">Talk to a person</button>
+        <button class="btn ghost small" id="endChat">End chat</button>
+      </div>
+    </section>
+  </section>
+</main>
+
+<!-- ================= OPS VIEW ================= -->
+<main id="view-ops" class="view hidden">
+  <section class="kpis" id="kpis"></section>
+
+  <section class="ops-grid">
+    <div class="card">
+      <div class="card-head"><h3>Approval queue</h3><span class="muted small">$25–$100 · one-click</span></div>
+      <div id="approvals" class="list"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Human handoffs</h3><span class="muted small">context packet attached</span></div>
+      <div id="handoffs" class="list"></div>
+    </div>
+    <div class="card wide">
+      <div class="card-head"><h3>Action ledger</h3><span id="reconcile" class="small"></span></div>
+      <div class="table-wrap"><table class="table" id="ledger"></table></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Limits &amp; switches</h3><span class="muted small">finance / ops owned</span></div>
+      <form id="settingsForm" class="settings"></form>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Sandbox</h3><span class="muted small">simulate failures</span></div>
+      <div class="stack">
+        <label class="small muted">Billing system</label>
+        <div class="seg" id="faultSeg">
+          <button data-f="ok" class="on">Healthy</button><button data-f="timeout">Timeout once</button><button data-f="down">Down</button>
+        </div>
+        <label class="small muted">Log a phone call (7-day repeat check)</label>
+        <div class="row">
+          <select id="phoneAcct"></select>
+          <select id="phoneIntent"><option>dispute_charge</option><option>explain_bill</option><option>payments</option><option>other</option></select>
+          <button class="btn small" id="phoneBtn">Log call</button>
+        </div>
+        <button class="btn danger small" id="resetBtn">Reset sandbox</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="close" id="modalClose">×</button><div id="modalBody"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

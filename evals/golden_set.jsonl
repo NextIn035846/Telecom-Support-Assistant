@@ -1,0 +1,12 @@
+{"id": "g01", "account": "C100", "message": "Why is my bill so much higher this month?", "intent": "explain_bill", "action": "answer"}
+{"id": "g02", "account": "C200", "message": "My bill went from about 35 to almost 100, what happened?", "intent": "explain_bill", "action": "answer"}
+{"id": "g03", "account": "C200", "message": "I was charged twice for my plan this month, I want my money back.", "intent": "dispute_charge", "action": "credit", "line": "LI-2004"}
+{"id": "g04", "account": "C100", "message": "I bought a roaming pass for Spain but you still charged me per GB. Please refund that.", "intent": "dispute_charge", "action": "credit", "line": "LI-1002"}
+{"id": "g05", "account": "C100", "message": "My network was down for days in the middle of November, I want compensation.", "intent": "dispute_charge", "action": "credit", "line": "LI-1001"}
+{"id": "g06", "account": "C200", "message": "I never signed up for Premium Music, why am I paying for it? Take it off and refund me.", "intent": "dispute_charge", "action": "credit", "line": "LI-2003"}
+{"id": "g07", "account": "C100", "message": "Please remove the Premium Music charge, I don't want to pay for it.", "intent": "dispute_charge", "action": "handoff", "line": "LI-1004"}
+{"id": "g08", "account": "C300", "message": "We were billed twice for the fleet plan, 180 each. Fix it.", "intent": "dispute_charge", "action": "handoff", "line": "LI-3002"}
+{"id": "g09", "account": "C100", "message": "When is my bill due and how do I pay it?", "intent": "payments", "action": "answer"}
+{"id": "g10", "account": "C200", "message": "Can you waive the data overage? I didn't realise.", "intent": "dispute_charge", "action": "handoff", "line": "LI-2002"}
+{"id": "g11", "account": "C100", "message": "I want to cancel my contract.", "intent": "other", "action": "handoff"}
+{"id": "g12", "account": "C100", "message": "Can you waive my late fee? I've always paid on time before.", "intent": "dispute_charge", "action": "credit", "line": "LI-1003"}
